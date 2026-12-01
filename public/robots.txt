@@ -1,0 +1,10 @@
+# Hyperscales — robots.txt (2026-12-01). Minden kereső engedve; a játék belső, bejelentkezéshez kötött
+# felületei és az API nem indexelendők.
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /play
+Disallow: /u/
+Disallow: /auth/
+
+Sitemap: https://hyperscales.app/sitemap.xml

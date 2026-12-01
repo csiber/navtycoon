@@ -1,13 +1,14 @@
 import { defineConfig } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
 import tailwind from '@astrojs/tailwind';
-import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://hyperscales.app',
   output: 'server',
   adapter: cloudflare({ platformProxy: { enabled: true } }),
-  integrations: [tailwind(), sitemap()],
+  // A sitemap kézzel: src/pages/sitemap.xml.ts (az @astrojs/sitemap server-módban a /play/*-ot is beletette, és
+  // csak sitemap-index.xml-t írt — a /sitemap.xml 404 volt). 2026-12-01.
+  integrations: [tailwind()],
   vite: {
     build: {
       // A hangfájlok (src/assets/audio) mindig külön, tartalom-hash-es fájlként menjenek ki (/_astro/, immutable),
