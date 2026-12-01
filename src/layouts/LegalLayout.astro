@@ -13,7 +13,8 @@ interface Props {
 const { title, description, lang, alternates, updated } = Astro.props;
 
 const SITE = 'https://hyperscales.app';
-const PATH = Astro.url.pathname;
+// A /legal/terms és a /legal/terms/ is 200-zal megy ki: a canonical mindig perjel nélküli (ugyanaz, mint a linkek és a sitemap).
+const PATH = Astro.url.pathname.length > 1 ? Astro.url.pathname.replace(/\/+$/, '') : Astro.url.pathname;
 ---
 <!doctype html>
 <html lang={lang}>
