@@ -16,6 +16,17 @@ Astro 5 · Cloudflare Pages + Workers + D1 + Cron · Workers AI (Llama-3.3-70b �
 - **Admin** (force-tick, seed-végpontok): Pages környezeti változó `ADMIN_USER_IDS` (vesszővel elválasztott
   `users.id`-k). Nincs beállítva → senki sem admin.
 
+## SEO (ág: seo, 2026-12-01)
+
+Kereshetőség, a játékmenethez nem nyúl. `/sitemap.xml` kézzel (`src/pages/sitemap.xml.ts`, buildkor statikus fájl; az
+`@astrojs/sitemap` kikerült, mert a /play/*-ot is beletette és csak sitemap-index.xml-t írt), `public/robots.txt`
+(`Sitemap:` sor; /api/, /play, /u/, /auth/ tiltva). Főoldal: canonical + hreflang en `/`, hu `/?lang=hu`, de `/?lang=de`,
+nyelvi title/description, VideoGame JSON-LD (értékelés nélkül). Négy angol aloldal (`src/data/guides.ts`,
+`src/layouts/GuideLayout.astro`): /hosting-tycoon-game, /data-center-tycoon, /ai-customers-simulation,
+/idle-tycoon-browser-game — új aloldal a `GUIDES` listába (sitemap + kapcsolódó linkek innen jönnek).
+TODO: élesítés után ellenőrizni, hogy a CF managed robots.txt a saját fájl elé fűzi-e a content-signal blokkot
+(nem írja-e felül), és a GSC-ben beküldeni a /sitemap.xml-t.
+
 ## Állapot (2026-11-13) — lezárva
 
 A projekt 2026-11-13-án lezárva: a játék végigjátszható — 4 korszak (1. LAMP/garázs, 2. Colo, 3. VPS/felhő,
