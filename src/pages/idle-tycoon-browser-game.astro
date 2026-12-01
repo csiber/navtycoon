@@ -1,0 +1,66 @@
+---
+// SEO-aloldal (2026-12-01): „idle tycoon browser”. Csak a játékban valóban létező dolgokról ír
+// (valós idejű nap, 5 perces tick, 7 napos inaktivitási határ a cronban — tick.ts tickAllActivePlayers).
+import GuideLayout from '../layouts/GuideLayout.astro';
+---
+<GuideLayout
+  title="Idle Tycoon Browser Game"
+  description="Hyperscales is a slow, real-time tycoon in the browser: your hosting company keeps earning, spending and taking tickets while you are offline. Check in once or twice a day. Free, cloud save."
+  path="/idle-tycoon-browser-game"
+  h1="An idle tycoon in the browser that keeps running without you"
+  lead="Hyperscales runs on a server, not in your tab. Close the browser and your hosting company keeps going: money comes in, bills go out, customers sign up, tickets pile up — and you decide what to do about it the next time you look."
+>
+  <h2>How the idle part works</h2>
+  <p>
+    The game world advances every five minutes, around the clock, and <strong>one in-game day is one real
+    day</strong>. On each tick your company earns its share of monthly revenue, pays its share of server fees,
+    salaries and network costs, gains customers from your marketing mix (if there is free capacity), and
+    customers open new tickets. Random events — outages, offers, staff drama — turn up a couple of times a week.
+    Everything is saved in the cloud, so you can pick up on another device.
+  </p>
+  <p>
+    The company keeps running for <strong>up to a week</strong> after your last visit. If you stay away longer than
+    that, it pauses until you come back, so a forgotten account does not quietly go bankrupt.
+  </p>
+
+  <h2>It is idle, not a clicker</h2>
+  <p>
+    There is nothing to tap a thousand times. Progress comes from decisions: buying the right server at the right
+    time, setting prices, choosing upgrades from the research tree, and keeping customers happy. A good rhythm is
+    to check in once or twice a day — look at the Finance screen, spend what you can afford, and clear the ticket
+    queue. When you want something more hands-on, start a ~30-minute <strong>support shift</strong> and answer
+    tickets live in a chat with the <a href="/ai-customers-simulation">AI customers</a>.
+  </p>
+
+  <figure>
+    <img src="/img/shots/shot-staff.webp" width="900" height="520" loading="lazy" decoding="async"
+      alt="The Staff screen in Hyperscales: three team members with role, level, mood and monthly salary" />
+    <figcaption>The Staff screen. Support agents handle part of the ticket queue while you are away.</figcaption>
+  </figure>
+
+  <h2>Letting the team work while you're gone</h2>
+  <p>
+    Offline time is not free. A ticket that stays unanswered for more than two days can cost you that customer.
+    That is why the team matters: from the second era you can hire <strong>support agents</strong>, who answer
+    a few tickets a day on their own (less skilfully than you, and they leave grumpy customers and big clients to
+    you), <strong>SREs</strong>, who make incidents rarer, and <strong>salespeople</strong>, who bring in more
+    customers. Staff level up over time (and get a raise when they do), get tired when overloaded and can quit — so a team is a
+    long-term investment, not a button.
+  </p>
+  <p>
+    If cash runs low, there is a one-time bridge investor to keep a new company afloat; deeper in debt, the game
+    lets staff go and sells idle machines before anything else.
+  </p>
+
+  <h2>How long does it take?</h2>
+  <p>
+    Because days are real days, Hyperscales is a slow game by design. Reaching the second era takes at least a
+    week. The final goal — $15,000 MRR, 90 reputation, two cloud regions, three edge POPs and an enterprise
+    contract — took about five months for an active player in our balance simulations, and roughly a year in most runs for
+    a casual player who plays one shift a day without upgrades. After that, the company keeps running as a sandbox.
+  </p>
+  <p>
+    New here? Start with the <a href="/hosting-tycoon-game">hosting tycoon game</a> overview or the
+    <a href="/data-center-tycoon">data center tycoon</a> page about servers and network.
+  </p>
+</GuideLayout>

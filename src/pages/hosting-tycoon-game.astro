@@ -1,0 +1,75 @@
+---
+// SEO-aloldal (2026-12-01): „hosting tycoon game”. Csak a játékban valóban létező dolgokról ír.
+import GuideLayout from '../layouts/GuideLayout.astro';
+---
+<GuideLayout
+  title="Hosting Tycoon Game in the Browser"
+  description="Hyperscales is a free hosting tycoon game in the browser: grow a web host from one beige tower in a garage to cloud regions, edge POPs and enterprise contracts."
+  path="/hosting-tycoon-game"
+  h1="A hosting tycoon game where you run the whole company"
+  lead="Hyperscales is a free browser game about owning a small web hosting company. You buy the servers, set the prices, answer the tickets, hire the team — and try not to go broke while doing it."
+>
+  <h2>How a run starts</h2>
+  <p>
+    Every company starts the same way: <strong>one beige LAMP tower in a garage</strong> (the first one is free and
+    has no monthly fee), <strong>$1,000 in cash</strong> and <strong>three hobby customers</strong>, each of them with
+    an open support ticket waiting for you. Your monthly recurring revenue is $15. From there, every decision is yours.
+  </p>
+  <p>
+    Most tycoon games are about a single number going up. In a hosting business, the number only goes up if the
+    machines stay online and the customers stay happy, so Hyperscales makes you juggle three things at once:
+    <strong>capacity</strong> (do you have room for the next customer?), <strong>cash</strong> (can you pay the
+    server fees, salaries and transit bill this month?) and <strong>reputation</strong> (will anyone sign up after
+    last week's outage?).
+  </p>
+
+  <figure>
+    <img src="/img/shots/shot-finance.webp" width="900" height="520" loading="lazy" decoding="async"
+      alt="The Finance screen in Hyperscales: cash on hand, MRR, burn rate, gross margin and recent invoices" />
+    <figcaption>The Finance screen: cash, MRR, daily burn and runway, plus the invoices behind them.</figcaption>
+  </figure>
+
+  <h2>What you actually manage</h2>
+  <ul>
+    <li><strong>Servers.</strong> Each machine has a purchase price, a monthly fee and a customer capacity. A beige
+      tower holds 15 customers; a 1U rack server 60; a VPS node 150; later a cloud region 400 and an edge POP 120.
+      A dedicated box holds exactly one big business client.</li>
+    <li><strong>Pricing.</strong> You set the monthly price of your hobby and business plans. Cheaper plans attract
+      more sign-ups; pricier ones earn more per customer.</li>
+    <li><strong>Marketing.</strong> Split your budget between SEO, pay-per-click and referrals to bring in new
+      customers — but only if you have free capacity to put them on.</li>
+    <li><strong>Support.</strong> Customers open tickets. Leave them unanswered for two days and those customers
+      start to leave. You can work through the queue in live support shifts.</li>
+    <li><strong>Research.</strong> 26 upgrades across the four eras, each with a real price and a real effect, from
+      better monitoring to AI ticket triage.</li>
+    <li><strong>Team and network.</strong> From the second era you can hire support agents, SREs and salespeople,
+      and buy transit, peering and DDoS protection.</li>
+  </ul>
+
+  <h2>Four eras and a real ending</h2>
+  <p>
+    The company grows through four eras: <strong>Garage (LAMP)</strong>, <strong>Colo</strong>,
+    <strong>VPS &amp; cloud</strong> and <strong>Dedicated &amp; edge</strong>. Each era unlocks when you hit
+    targets for MRR, number of servers, days in business and reputation — the second era, for example, asks for
+    $100 MRR, one server, seven days and a reputation of 60. The fourth era asks for $8,000 MRR, eight servers,
+    90 days and 80 reputation.
+  </p>
+  <p>
+    Unlike many idle or tycoon games, Hyperscales has a <strong>final goal</strong>: $15,000 MRR, 90 reputation,
+    two cloud regions, three edge POPs and a live enterprise contract. Reach it and you get a closing screen with
+    your company's story in numbers and a shareable card; after that the company keeps running as a sandbox.
+  </p>
+
+  <h2>The twist: every customer is AI</h2>
+  <p>
+    Your customers are not random numbers. Each one has a persona — the newbie, the pro who quotes RFCs, the
+    cheapskate, the Karen, the loyalist, the crypto-bro — and their tickets are written by a language model that
+    knows their mood and recalls earlier problems they had with you. Read more on the
+    <a href="/ai-customers-simulation">AI customers</a> page, or see the infrastructure side on the
+    <a href="/data-center-tycoon">data center tycoon</a> page.
+  </p>
+  <p>
+    You are not alone on the market, either: other players and NPC rival hosts compete with you on the public
+    leaderboard, post on the in-game forum and trade on the marketplace.
+  </p>
+</GuideLayout>

@@ -1,0 +1,74 @@
+---
+// SEO-aloldal (2026-12-01): „data center tycoon browser game”. Csak a játékban valóban létező dolgokról ír.
+import GuideLayout from '../layouts/GuideLayout.astro';
+---
+<GuideLayout
+  title="Data Center Tycoon Browser Game"
+  description="Build hosting infrastructure in your browser: beige towers, rack servers, VPS nodes, cloud regions and edge POPs, with real capacity, transit, peering and DDoS decisions. Free to play."
+  path="/data-center-tycoon"
+  h1="A data center tycoon you play in the browser"
+  lead="In Hyperscales the infrastructure is the business. Every server you buy has a price, a monthly fee and a fixed number of customer slots, and every customer you put on it uses bandwidth you have to pay for."
+>
+  <p>
+    A quick honesty note first: Hyperscales is not a floor-planning game. You don't place cooling units or route
+    cables tile by tile. The data center side is about the decisions a hosting operator really makes —
+    <strong>which machines to buy, when to expand, how much bandwidth to pay for</strong> — and what happens when you
+    get it wrong. There is a 3D view of your rack, but the game is played from an ops console in any modern browser,
+    with nothing to install.
+  </p>
+
+  <h2>The hardware ladder</h2>
+  <p>Machines unlock era by era, and each step trades a higher bill for more room:</p>
+  <ul>
+    <li><strong>Beige Tower (LAMP)</strong> — era 1. 15 customers, $100 to buy, $30 a month. Your first one is free.</li>
+    <li><strong>1U Rack Server</strong> — era 2. 60 customers, $900 to buy, $100 a month.</li>
+    <li><strong>VPS Node</strong> — era 2. 150 customers, $2,200 to buy, $220 a month.</li>
+    <li><strong>Dedicated Box</strong> — era 2. Exactly one big business client on their own bare metal, with an SLA
+      and a contract fee much higher than a normal plan.</li>
+    <li><strong>Cloud Region</strong> — era 3. 400 customers, $3,000 to buy, $450 a month, and it needs at least
+      1 Gbit of transit.</li>
+    <li><strong>Edge POP</strong> — era 4. 120 customers, $2,500 to buy, $250 a month, and it serves part of your
+      traffic locally, adding bandwidth.</li>
+  </ul>
+
+  <h2>Capacity is a hard limit</h2>
+  <p>
+    New customers only arrive if there is a free slot for them. Run the fleet near full and the marketing money you
+    spend turns into lost sign-ups instead of revenue. Overloaded machines also slow sites down, which means more
+    tickets and unhappier customers. Buy too early, though, and the monthly fees eat your runway. If you fall too
+    far into debt, the game starts selling idle machines for you.
+  </p>
+
+  <figure>
+    <img src="/img/hero-ops-floor.webp" width="1280" height="698" loading="lazy" decoding="async"
+      alt="Artwork of a long data center aisle lined with server racks in blue light" />
+    <figcaption>Artwork from the Hyperscales landing page. The game itself is played from an ops console.</figcaption>
+  </figure>
+
+  <h2>Network: transit, peering and DDoS</h2>
+  <p>
+    From the second era, bandwidth matters. Every customer generates traffic — a hobby site a little, a business
+    customer twice as much, a big dedicated client much more. You choose a transit package (from the free base
+    connection through 100 Mbit and 1 Gbit up to 10 Gbit in era 3). Too small and everything slows down; too big
+    and you pay for capacity nobody uses. <strong>Peering</strong> at an internet exchange costs a setup fee and a
+    small monthly fee but gives you 30% more useful bandwidth and 30% cheaper transit. <strong>DDoS
+    protection</strong> prevents most DDoS events. Rival hosts sometimes sell peering deals on the in-game
+    marketplace, too.
+  </p>
+
+  <h2>Upgrades and incidents</h2>
+  <p>
+    The research tree has 26 upgrades — hardware RAID, UPS batteries, multiple uplinks, Nagios monitoring, automatic
+    failover, global CDN, autoscaling, object storage, anycast DNS and more. Each costs money and protects against a
+    specific kind of trouble or makes the fleet more efficient. Random incidents still happen, roughly a couple of
+    times a week, and an SRE on your team makes hardware and network incidents rarer.
+  </p>
+
+  <h2>Where it ends</h2>
+  <p>
+    The final goal is a real hyperscaler footprint: two cloud regions, three edge POPs, a live enterprise contract,
+    $15,000 MRR and 90 reputation. For the business side of the game, see the
+    <a href="/hosting-tycoon-game">hosting tycoon</a> overview; to learn how the company keeps going while you
+    are offline, read about the <a href="/idle-tycoon-browser-game">idle side of Hyperscales</a>.
+  </p>
+</GuideLayout>

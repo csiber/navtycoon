@@ -1,0 +1,199 @@
+---
+import '../styles/fonts.css'; // saját kiszolgálású webfontok (GDPR), a Vite hash-elt néven adja ki
+// Nyilvános, indexelhető angol aloldalak (SEO, 2026-12-01) — a LegalLayout és a landing stílusában.
+// Egyedi title + description + canonical, egy H1, CTA a játékra, belső linkek a többi aloldalra és a főoldalra.
+import { GUIDES } from '../data/guides';
+
+interface Props {
+  /** <title> (a „ · Hyperscales” utótagot a layout teszi hozzá). */
+  title: string;
+  description: string;
+  /** Kanonikus útvonal, perjel nélkül, pl. /hosting-tycoon-game. */
+  path: string;
+  h1: string;
+  lead: string;
+}
+
+const { title, description, path, h1, lead } = Astro.props;
+const SITE = 'https://hyperscales.app';
+const canonical = `${SITE}${path}`;
+const related = GUIDES.filter((g) => g.path !== path);
+// Statikus tartalom, bejelentkezéstől független: a CF éle nyugodtan gyorsítótárazhatja.
+Astro.response.headers.set('Cache-Control', 'public, max-age=3600');
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Hyperscales', item: `${SITE}/` },
+    { '@type': 'ListItem', position: 2, name: h1, item: canonical },
+  ],
+};
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>{title} · Hyperscales</title>
+<meta name="description" content={description} />
+<meta name="theme-color" content="#07090f" />
+<meta name="color-scheme" content="dark" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<link rel="canonical" href={canonical} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Hyperscales" />
+<meta property="og:title" content={`${title} · Hyperscales`} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={`${SITE}/og.webp`} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)}></script>
+<style is:global>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; padding: 0; background: #07090f; color: #e9ecf5; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(99,102,241,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(99,102,241,.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 75%);
+    pointer-events: none;
+  }
+  body::after {
+    content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(900px 500px at 12% -10%, rgba(99,102,241,.16), transparent 60%),
+      radial-gradient(700px 500px at 95% 5%, rgba(244,63,94,.08), transparent 60%);
+  }
+  a { color: #818cf8; text-decoration: underline; text-underline-offset: 2px; }
+  a:hover { color: #a5b4fc; }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+  nav.top {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(14px);
+    background: rgba(7,9,15,.7);
+    border-bottom: 1px solid #1e2338;
+  }
+  .nav-inner { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 24px; position: relative; z-index: 1; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 700; font-size: 18px; color: #e9ecf5; text-decoration: none; }
+  .brand-mark { width: 26px; height: 26px; border-radius: 7px; background: linear-gradient(135deg, #6366f1, #f43f5e); }
+  .nav-links { display: flex; align-items: center; gap: 18px; font-size: 13px; }
+  .nav-links a { color: #8b92ad; text-decoration: none; }
+  .nav-links a:hover { color: #e9ecf5; }
+  .nav-links a.nav-cta {
+    color: #fff; padding: 8px 14px; border-radius: 9px; font-weight: 600;
+    background: linear-gradient(180deg, #818cf8, #6366f1);
+  }
+  article { padding: 56px 0 24px; }
+  .kicker { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #818cf8; margin: 0 0 12px; }
+  article h1 { font-family: "Space Grotesk", sans-serif; font-size: clamp(30px, 5.5vw, 44px); line-height: 1.12; letter-spacing: -0.01em; margin: 0 0 16px; color: #e9ecf5; }
+  article .lead { color: #b8bcd0; font-size: 18px; margin: 0 0 32px; }
+  article h2 { font-family: "Space Grotesk", sans-serif; font-size: 23px; line-height: 1.25; margin: 40px 0 12px; color: #e9ecf5; }
+  article p, article li { color: #b8bcd0; }
+  article ul { padding-left: 22px; }
+  article li { margin: 6px 0; }
+  article strong { color: #e9ecf5; }
+  figure { margin: 32px 0; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #262c46; background: #11141f; }
+  figcaption { margin-top: 10px; font-size: 13px; color: #8b92ad; }
+  .cta {
+    margin: 48px 0 0; padding: 28px; border-radius: 14px;
+    border: 1px solid #262c46; background: linear-gradient(180deg, rgba(99,102,241,.10), rgba(99,102,241,.03));
+  }
+  .cta h2 { margin: 0 0 8px; }
+  .cta p { margin: 0 0 20px; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 22px; border-radius: 10px; text-decoration: none;
+    background: linear-gradient(180deg, #818cf8, #6366f1);
+    color: #fff; font-weight: 600; font-size: 15px;
+    box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 12px 32px -10px rgba(99,102,241,.7);
+  }
+  .btn-primary:hover { color: #fff; transform: translateY(-1px); }
+  .btn-ghost { margin-left: 14px; color: #8b92ad; font-size: 14px; }
+  .related { margin: 40px 0 0; }
+  .related h2 { font-size: 18px; margin: 0 0 14px; color: #c7cad8; }
+  .related ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .related li { margin: 0; padding: 14px 16px; border: 1px solid #1e2338; border-radius: 12px; background: rgba(18,22,38,.6); }
+  .related a { font-weight: 600; text-decoration: none; }
+  .related span { display: block; font-size: 14px; color: #8b92ad; }
+  footer.simple {
+    border-top: 1px solid #1e2338; margin-top: 64px;
+    padding: 28px 0; color: #5d6483; font-size: 13px; text-align: center; position: relative; z-index: 1;
+  }
+  footer.simple a { color: #8b92ad; }
+  footer.simple p { margin: 6px 0; }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 16px; }
+    .nav-inner { padding: 12px 16px; }
+    .nav-links { gap: 12px; font-size: 12px; }
+    article { padding: 36px 0 16px; }
+    article .lead { font-size: 16px; }
+    .cta { padding: 22px 18px; }
+    .btn-primary { width: 100%; justify-content: center; }
+    .btn-ghost { display: block; margin: 14px 0 0; text-align: center; }
+  }
+</style>
+<script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"ef43440a572c4d8d8f0b0baf82ec962e"}'></script>
+</head>
+<body>
+  <nav class="top">
+    <div class="nav-inner">
+      <a href="/" class="brand"><span class="brand-mark"></span>Hyperscales</a>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/signup" class="nav-cta">Play free</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <article>
+      <p class="kicker">Hyperscales · browser tycoon</p>
+      <h1>{h1}</h1>
+      <p class="lead">{lead}</p>
+      <slot />
+
+      <section class="cta">
+        <h2>Start your hosting company</h2>
+        <p>Free account (email or AikaHub), no card. Your company is saved in the cloud, and the AI customers are included — no API key needed.</p>
+        <a href="/signup" class="btn-primary">▶ Play Hyperscales free</a>
+        <a href="/" class="btn-ghost">See the game overview →</a>
+      </section>
+
+      <nav class="related" aria-label="More about the game">
+        <h2>More about the game</h2>
+        <ul>
+          {related.map((g) => (
+            <li><a href={g.path}>{g.label}</a><span>{g.blurb}</span></li>
+          ))}
+          <li><a href="/">Hyperscales home</a><span>The four eras, the final goal and a look inside the ops console.</span></li>
+        </ul>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="simple">
+    <div class="wrap">
+      <p>{GUIDES.map((g, i) => (<>{i > 0 && ' · '}<a href={g.path}>{g.label}</a></>))}</p>
+      <p>© 2026 Hyperscales · <a href="/legal/imprint">Imprint</a> · <a href="/legal/privacy">Privacy</a> · <a href="/legal/terms">Terms</a> · <a href="/legal/cookies">Cookies</a></p>
+    </div>
+  </footer>
+</body>
+</html>

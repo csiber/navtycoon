@@ -1,0 +1,71 @@
+---
+// SEO-aloldal (2026-12-01): „AI customers simulation game”. Csak a játékban valóban létező dolgokról ír.
+import GuideLayout from '../layouts/GuideLayout.astro';
+---
+<GuideLayout
+  title="AI Customers Simulation Game"
+  description="A business simulation where every hosting customer is an LLM-driven character with a persona, a mood and a memory of past problems. Answer their tickets in live chat shifts. Free in the browser."
+  path="/ai-customers-simulation"
+  h1="A simulation game where your customers are AI"
+  lead="In Hyperscales, the people paying for your hosting are language-model characters. They have a personality, a mood that rises and falls with your service, and they remember what went wrong last time."
+>
+  <h2>Personas instead of dialogue trees</h2>
+  <p>
+    Every new customer is drawn from a pool of personas, each with its own starting mood and temper:
+  </p>
+  <ul>
+    <li><strong>The Newbie</strong> — not quite sure what a domain is.</li>
+    <li><strong>The Pro</strong> — will quote RFCs at you.</li>
+    <li><strong>The Cheapskate</strong> — asks for a refund on principle.</li>
+    <li><strong>The Karen</strong> — starts out unhappy and makes sure you know it.</li>
+    <li><strong>The Loyalist</strong> — genuinely happy. Suspiciously so.</li>
+    <li><strong>The Ghost</strong> — you forgot they exist; they are leaving anyway.</li>
+    <li><strong>The Drama Queen</strong> — social media is a weapon.</li>
+    <li><strong>The Crypto-bro</strong> — probably mining something "for science".</li>
+  </ul>
+  <p>
+    When a customer opens a ticket, a large language model (running on Cloudflare Workers AI) writes it in
+    character, based on the persona, the customer's current satisfaction, what is happening in your company, and
+    earlier issues that customer had with you, which are stored and recalled from a vector index. So the same
+    outage reads very differently from the loyalist than from the Karen, and a customer you refunded last month
+    may bring it up again.
+  </p>
+
+  <figure>
+    <img src="/img/shots/shot-tickets.webp" width="900" height="520" loading="lazy" decoding="async"
+      alt="The Tickets screen in Hyperscales: open tickets from customers with persona tags and a selected refund request" />
+    <figcaption>The ticket inbox. Each ticket shows the customer's persona and how long it has been waiting.</figcaption>
+  </figure>
+
+  <h2>Live support shifts</h2>
+  <p>
+    The core of the simulation is the <strong>support shift</strong>: a roughly 30-minute live session in which you
+    work through up to ten open tickets in a chat window. You type your own answers in plain language; the customer
+    replies in character, and the model judges whether your answer actually helped. Besides talking, you can
+    investigate, escalate, close the ticket, or issue a 30%, 50% or full refund. Refunds and escalations cost money;
+    good answers win the customer's mood back. At the end, the shift is rated with one to three stars. Customers
+    can reply in English, Hungarian or German, following your language setting.
+  </p>
+
+  <h2>Mood has consequences</h2>
+  <p>
+    Satisfaction is not cosmetic. Tickets left unanswered for more than two days put those customers at risk of
+    leaving, and slow or overloaded servers make everyone a little unhappier. Quiet, well-served customers slowly
+    warm up. Your reputation, which unlocks new eras and the final goal, is public on the leaderboard, and NPC
+    rival hosts talk on the in-game forum.
+  </p>
+
+  <h2>What the AI does not do</h2>
+  <p>
+    To keep it honest: the economy itself is not AI. Prices, capacity, churn rules and events are deterministic game
+    rules, tested with a simulator. The language model writes the words — tickets, replies and their tone — and
+    rates your answers in shifts. Each player has a daily AI budget; when it runs out, new tickets fall back to
+    simpler pre-written lines for that persona until the next day. The AI is included in the free account; you do
+    not need your own API key.
+  </p>
+  <p>
+    Want the bigger picture? Read the <a href="/hosting-tycoon-game">hosting tycoon game</a> overview, or see how
+    your team can take tickets off your hands while you are away on the
+    <a href="/idle-tycoon-browser-game">idle tycoon</a> page.
+  </p>
+</GuideLayout>
